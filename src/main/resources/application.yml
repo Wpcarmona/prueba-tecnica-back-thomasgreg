@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: tienda
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tienda}
+    username: ${DB_USER:tienda}
+    password: ${DB_PASSWORD:tienda}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+
+server:
+  port: 8080
+
+store:
+  # Pedidos previos que debe tener un cliente para considerarse frecuente
+  frequent-customer-min-orders: 3
+  jwt:
+    secret: ${JWT_SECRET:cambia-esta-clave-en-produccion-usa-una-larga-y-aleatoria}
+    expiration-hours: 8
